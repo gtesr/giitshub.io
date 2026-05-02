@@ -1,0 +1,782 @@
+ `html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мир чир спорта — грация, сила и командный дух</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f4f6;
+            color: #2c3e50;
+            line-height: 1.8;
+            font-weight: 400;
+        }
+
+        /* ---------- ШАПКА ---------- */
+        .hero {
+            background: linear-gradient(rgba(20, 25, 35, 0.75), rgba(20, 25, 35, 0.8)), url('67.jpg') center/cover no-repeat;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #d1d5db;
+            padding: 30px;
+        }
+
+        .hero h1 {
+            font-family: 'Rubik', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            color: #d1d5db;
+            text-shadow: 3px 3px 0px #1e3a5f, 6px 6px 0px rgba(0,0,0,0.2);
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 300;
+            max-width: 650px;
+            background: rgba(30, 58, 95, 0.35);
+            backdrop-filter: blur(8px);
+            padding: 16px 36px;
+            border-radius: 50px;
+            border: 1px solid rgba(209, 213, 219, 0.2);
+            animation: fadeInUp 1s ease;
+            color: #e5e7eb;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 70px 30px;
+        }
+
+        .section-title {
+            font-family: 'Rubik', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #1e293b;
+            letter-spacing: -0.5px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #1e3a5f;
+            border-radius: 4px;
+        }
+
+        section {
+            margin-top: 90px;
+        }
+
+        /* ---------- КАРТОЧКИ И РАМКИ ---------- */
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            border: 1px solid #e5e7eb;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(30, 58, 95, 0.1);
+            border-color: #1e3a5f;
+        }
+
+        .card h3 {
+            font-family: 'Rubik', sans-serif;
+            font-size: 1.7rem;
+            color: #1e3a5f;
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+		/* ---------- ИСТОРИЯ ---------- */
+        .history-block {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            align-items: flex-start;
+        }
+
+        .history-text {
+            flex: 1.3;
+            min-width: 320px;
+        }
+
+        .history-text .card p {
+            font-size: 1.1rem;
+            margin-bottom: 18px;
+            color: #374151;
+        }
+
+        .history-text .card strong {
+            color: #1e3a5f;
+            font-weight: 700;
+            background: #e5e7eb;
+            padding: 2px 10px;
+            border-radius: 5px;
+        }
+
+        .history-gallery {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            min-width: 320px;
+        }
+
+        .history-gallery img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 2px solid #e5e7eb;
+            transition: transform 0.4s ease, border-color 0.3s ease;
+            filter: grayscale(30%);
+        }
+
+        .history-gallery img:hover {
+            transform: scale(1.03);
+            filter: grayscale(0%);
+            border-color: #1e3a5f;
+        }
+
+        /* ---------- РОССИЙСКИЕ СПОРТСМЕНЫ ---------- */
+        .russian-athletes {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        .athlete-card h4 {
+            font-family: 'Rubik', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .athlete-card .role {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1e3a5f;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .athlete-card p {
+            color: #4b5563;
+            font-size: 1.05rem;
+        }
+
+        /* ---------- ТРАДИЦИЯ ПРИЩЕПОК ---------- */
+        .tradition-block {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 45px;
+            align-items: center;
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 45px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+            border-left: 5px solid #1e3a5f;
+        }
+
+        .tradition-text {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .tradition-text h3 {
+            font-family: 'Rubik', sans-serif;
+            font-size: 1.9rem;
+            color: #1e3a5f;
+            margin-bottom: 20px;
+        }
+
+        .tradition-text p {
+            font-size: 1.1rem;
+            color: #374151;
+            margin-bottom: 18px;
+        }
+
+        .tradition-text strong {
+            color: #1e3a5f;
+            font-weight: 700;
+        }
+
+        .tradition-photo {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+        }
+
+        .tradition-photo img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 18px;
+            border: 3px solid #e5e7eb;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .tradition-photo img:hover {
+            transform: scale(1.03);
+            border-color: #1e3a5f;
+        }
+
+        /* ---------- БИБЛИОТЕКА ВИДЕО ---------- */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .video-card {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+            border: 1px solid #e5e7eb;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+		.video-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(30, 58, 95, 0.1);
+            border-color: #1e3a5f;
+        }
+
+        .video-card iframe {
+            width: 100%;
+            display: block;
+            border: none;
+        }
+
+        .video-card.horizontal iframe {
+            aspect-ratio: 16 / 9;
+        }
+
+        .video-card.vertical iframe {
+            aspect-ratio: 9 / 16;
+            max-height: 480px;
+            margin: 0 auto;
+        }
+
+        .video-info {
+            padding: 16px 20px;
+        }
+
+        .video-info h4 {
+            font-family: 'Rubik', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+
+        .video-info span {
+            font-size: 0.9rem;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        /* ---------- НАПРАВЛЕНИЯ ---------- */
+        .directions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 35px;
+        }
+
+        .direction-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #1e3a5f;
+        }
+
+        .direction-card p {
+            font-size: 1.1rem;
+            color: #4b5563;
+        }
+
+        .direction-card em {
+            font-style: normal;
+            font-weight: 700;
+            color: #1e3a5f;
+            background: #e5e7eb;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        /* ---------- ФАКТЫ ---------- */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .fact-card {
+            text-align: center;
+            padding: 35px 25px;
+        }
+
+        .fact-number {
+            font-family: 'Rubik', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #1e3a5f;
+            display: block;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        .fact-card p {
+            font-size: 1.05rem;
+            color: #374151;
+        }
+
+        /* ---------- КОМАНДЫ ---------- */
+        .teams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 35px;
+        }
+
+        .team-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e5e7eb;
+            margin-bottom: 15px;
+        }
+
+        .team-card p {
+            color: #4b5563;
+            font-size: 1.05rem;
+        }
+
+        /* ---------- ЧЕМПИОНАТЫ (новый формат) ---------- */
+        .champ-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .champ-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 30px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            text-align: center;
+        }
+
+        .champ-card:hover {
+            transform: translateY(-5px);
+            border-color: #1e3a5f;
+            box-shadow: 0 12px 30px rgba(30, 58, 95, 0.08);
+        }
+
+        .champ-icon {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .champ-card h4 {
+            font-family: 'Rubik', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .champ-card .champ-location {
+            font-size: 0.95rem;
+            color: #1e3a5f;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+		.champ-card p {
+            font-size: 0.95rem;
+            color: #6b7280;
+        }
+
+        .champ-extra {
+            margin-top: 50px;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 35px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+            text-align: center;
+        }
+
+        .champ-extra h4 {
+            font-family: 'Rubik', sans-serif;
+            font-size: 1.5rem;
+            color: #1e3a5f;
+            margin-bottom: 20px;
+        }
+
+        .champ-extra p {
+            font-size: 1.1rem;
+            color: #374151;
+            max-width: 700px;
+            margin: 0 auto 15px;
+        }
+
+        .champ-extra strong {
+            color: #1e3a5f;
+        }
+
+        /* ---------- ССЫЛКА НА СОЮЗ ---------- */
+        .union-link-block {
+            margin-top: 45px;
+            text-align: center;
+        }
+
+        .union-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Rubik', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e3a5f;
+            text-decoration: none;
+            padding: 15px 30px;
+            border: 2px solid #1e3a5f;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            background: #ffffff;
+        }
+
+        .union-link:hover {
+            background: #1e3a5f;
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(30, 58, 95, 0.2);
+        }
+
+        .union-link::after {
+            content: '↗';
+            font-size: 1.4rem;
+            transition: transform 0.3s ease;
+        }
+
+        .union-link:hover::after {
+            transform: translate(3px, -3px);
+        }
+
+        /* Подвал */
+        footer {
+            margin-top: 110px;
+            padding: 45px 30px;
+            text-align: center;
+            background: #1e293b;
+            color: #9ca3af;
+            font-size: 1.1rem;
+        }
+
+        footer span {
+            color: #93c5fd;
+            font-weight: 700;
+            margin: 0 5px;
+        }
+
+        /* Анимации */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 900px) {
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero h1 { font-size: 2.4rem; letter-spacing: 4px; }
+            .section-title { font-size: 2rem; }
+            .history-block { flex-direction: column; }
+            .tradition-block { flex-direction: column; }
+        }
+
+        @media (max-width: 600px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            .champ-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <h1>ЧИР СПОРТ</h1>
+        <p>Грация, мощь и абсолютное доверие</p>
+    </header>
+
+    <main class="container">
+
+        <!-- 1. ИСТОРИЯ -->
+        <section>
+            <h2 class="section-title">История зарождения</h2>
+            <div class="history-block">
+                <div class="history-text">
+                    <div class="card">
+                        <h3>От трибун до мировых арен</h3>
+                        <p><strong>1898 год, Миннесота.</strong> Студент Джонни Кэмпбелл вскакивает с трибуны и начинает скандировать кричалку, дирижируя толпой. Этот момент признан днём рождения черлидинга.</p>
+                        <p><strong>1920–1930-е.</strong> В команды начинают принимать девушек. Появляются помпоны и первые акробатические связки.</p>
+						<p><strong>1948 год.</strong> Основана NCA. Проводятся первые официальные соревнования со стантами и пирамидами.</p>
+                        <p><strong>2021 год.</strong> МОК признаёт чир спорт олимпийским видом, открывая путь к Играм.</p>
+                    </div>
+                </div>
+                <div class="history-gallery">
+                    <img src="12.jpg" alt="Истоки черлидинга">
+                    <img src="13.jpg" alt="Современный чир спорт">
+                    <img src="15.jpg" alt="Командная поддержка">
+                    <img src="19.jpg" alt="Акробатика">
+                </div>
+            </div>
+
+            <div style="margin-top: 60px;">
+                <h3 style="font-family: 'Rubik', sans-serif; font-size: 1.9rem; color: #1e293b; margin-bottom: 35px; text-align: center;">🇷🇺 Российский чир спорт: сила и признание</h3>
+                <div class="russian-athletes">
+                    <div class="card athlete-card">
+                        <h4>🥇 NeoVision (Москва)</h4>
+                        <span class="role">Многократные чемпионы мира и Европы</span>
+                        <p>Флагман российского чир спорта. Доминируют в чир-фристайле и чир-джазе, совмещая классическую хореографию с экстремальной акробатикой.</p>
+                    </div>
+                    <div class="card athlete-card">
+                        <h4>🥈 «Ассоль» (Санкт-Петербург)</h4>
+                        <span class="role">Элита групповых стантов</span>
+                        <p>Легендарный коллектив, специализирующийся на групповых стантах и чир-миксе. Визитная карточка — чистейшая техника бросков.</p>
+                    </div>
+                    <div class="card athlete-card">
+                        <h4>🥉 Сборная России (юниоры)</h4>
+                        <span class="role">Будущее мирового чир спорта</span>
+                        <p>Кузница чемпионов. На Первенствах мира регулярно завоёвывают золото в чир-дансе и хип-хопе.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ТРАДИЦИЯ ПРИЩЕПОК С ФОТО -->
+        <section>
+            <h2 class="section-title">Традиция обмена прищепками</h2>
+            <div class="tradition-block">
+                <div class="tradition-text">
+                    <h3>📎 Маленький жест с большим смыслом</h3>
+                    <p>Одна из самых тёплых традиций в чир спорте — <strong>обмен декоративными прищепками</strong>. Зародилась в США в конце 1990-х и быстро распространилась по миру.</p>
+                    <p>Команды создают <strong>именные прищепки</strong> с логотипом клуба. На турнирах спортсмены обмениваются ими, цепляя на рюкзаки, форму или кроссовки. У опытных чирлидеров — целые гирлянды из десятков прищепок, хранящих память о встречах.</p>
+                    <p><strong>Прищепка символизирует связь</strong>, которая держит команду — так же, как база держит флайера. Это жест уважения и знак принадлежности к мировому сообществу.</p>
+                </div>
+                <div class="tradition-photo">
+				<!-- Фото прищепок чирлидеров -->
+                    <img src="14.jpg" alt="Декоративные прищепки чирлидеров">
+                    <p style="margin-top: 12px; font-size: 0.9rem; color: #6b7280;">Примеры коллекционных прищепок</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- БИБЛИОТЕКА ВИДЕО -->
+        <section>
+            <h2 class="section-title">Библиотека видео</h2>
+            <p style="text-align: center; font-size: 1.1rem; color: #6b7280; margin-bottom: 10px;">Лучшие моменты мирового и российского чир спорта</p>
+            <div class="video-grid">
+                <!-- 1. Горизонтальное -->
+                <div class="video-card horizontal">
+                    <iframe src="1.mp4" title="USF Coed Cheer Stunt Battle" allowfullscreen></iframe>
+                    <div class="video-info"><h4> Первенство Москвы </h4><span>35 млн просмотров</span></div>
+                </div>
+                <!-- 2. Горизонтальное -->
+                <div class="video-card horizontal">
+                    <iframe src="2.mp4" title="NeoVision Russia Cheerleading" allowfullscreen></iframe>
+                    <div class="video-info"><h4>2016 stile</h4><span>Чемпионы Америки</span></div>
+                </div>
+                <!-- 3. Горизонтальное -->
+                <div class="video-card horizontal">
+                    <iframe src="3.mp4" title="Navarro College Cheer Netflix" allowfullscreen></iframe>
+                    <div class="video-info"><h4> чир хип-хоп группа 2025</h4><span>Программа Netflix Cheer</span></div>
+                </div>
+                <!-- 4. Вертикальное 1 -->
+                <div class="video-card vertical">
+                    <iframe src="4.mp4" title="Cheer stunt duo vertical" allowfullscreen></iframe>
+                    <div class="video-info"><h4>Сила и баланс чирлидинга</h4><span>Партнёрский стант</span></div>
+                </div>
+                <!-- 5. Горизонтальное -->
+                <div class="video-card horizontal">
+                    <iframe src="5.mp4" title="Smolensk Cheer Championship 2024" allowfullscreen></iframe>
+                    <div class="video-info"><h4>Чир спорт Россия</h4><span> Russian sport. Чир спорт в России — официально признанный вид спорта, сочетающий элементы гимнастики, акробатики, танцев и яркой шоу-программы под ритмичную музыку. Он официально признан Министерством спорта РФВ 2015 году Союз чир спорта России был аккредитован как головная спортивная организация страны по этому виду спорта Министерством спорта РФ</span></div>
+                </div>
+                <!-- 6. Вертикальное 2 -->
+                <div class="video-card vertical">
+                    <iframe src="6.mp4" title="Flyer toss vertical cheer" allowfullscreen></iframe>
+                    <div class="video-info"><h4> Чир фристайл </h4><span>чемпионат мира</span></div>
+                </div>
+                <!-- 7. Горизонтальное -->
+                <div class="video-card horizontal">
+                    <iframe src="7.mp4" title="ICU World Championship Finals" allowfullscreen></iframe>
+                    <div class="video-info"><h4>Финал ЧМ ICU</h4><span>Лучшая сборная Англии</span></div>
+                </div>
+                <!-- 8. Горизонтальное -->
+                <div class="video-card horizontal">
+                    <iframe src="8.mp4" title="Russian Juniors Hip Hop Gold" allowfullscreen></iframe>
+                    <div class="video-info"><h4> чирлидинг </h4><span> Первенство чм</span></div>
+                </div>
+                <!-- 9. Горизонтальное -->
+                <div class="video-card horizontal">
+                    <iframe src="9.mp4" title="Funky Team Finland Cheer Dance" allowfullscreen></iframe>
+					<div class="video-info"><h4>🇫🇮 Funky Team</h4><span>Чир-данс мирового класса</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- НАПРАВЛЕНИЯ -->
+        <section>
+            <h2 class="section-title">Направления</h2>
+            <div class="directions-grid">
+                <div class="card direction-card">
+                    <h3>Чир (Cheer)</h3>
+                    <p>Выступление с помпонами и мегафонами. Включает <em>Чир-Фристайл</em> и <em>Чир-Джаз</em>.</p>
+                </div>
+                <div class="card direction-card">
+                    <h3>Чир-данс</h3>
+                    <p>Танцевальное направление: <em>хип-хоп</em>, <em>джаз</em>, <em>фанк</em>, <em>контемпорари</em>.</p>
+                </div>
+                <div class="card direction-card">
+                    <h3>Чир-микс</h3>
+                    <p>Смешанные команды, многоуровневые пирамиды и броски-тоссы.</p>
+                </div>
+                <div class="card direction-card">
+                    <h3>Станты</h3>
+                    <p>Группа из 4–5 человек выполняет подъёмы и стойки. Оценивается чистота.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8 ФАКТОВ -->
+        <section>
+            <h2 class="section-title">6 интересных фактов</h2>
+            <div class="facts-grid">
+                <div class="card fact-card"><span class="fact-number">01</span><p>Изначально черлидинг был сугубо мужским. Женщин допустили только с 1923 года.</p></div>
+                <div class="card fact-card"><span class="fact-number">02</span><p>66% катастрофических травм в женском студенческом спорте США — это черлидинг.</p></div>
+                <div class="card fact-card"><span class="fact-number">03</span><p>В Японии есть «Оэндан» — мужские группы поддержки в строгих чёрных кителях.</p></div>
+                <div class="card fact-card"><span class="fact-number">04</span><p>Самый массовый урок черлидинга: 895 участников в Великобритании (2018).</p></div>
+                <div class="card fact-card"><span class="fact-number">05</span><p>Вес флайера редко превышает 45–50 кг для безопасности броска.</p></div>
+                <div class="card fact-card"><span class="fact-number">06</span><p>Джордж Буш-младший был чир-лидером в школе и Йельском университете.</p></div>
+            </div>
+        </section>
+
+        <!-- ЗНАМЕНИТЫЕ КОЛЛЕКТИВЫ -->
+        <section>
+            <h2 class="section-title">Знаменитые коллективы</h2>
+            <div class="teams-grid">
+                <div class="card team-card"><h3>🇺🇸 Navarro College</h3><p>Техасская команда, сериал Netflix «Cheer». Многократные чемпионы NCA.</p></div>
+                <div class="card team-card"><h3>🇷🇺 NeoVision (Москва)</h3><p>Гордость России. Чемпионы мира и Европы в чир-фристайле.</p></div>
+                <div class="card team-card"><h3>🇯🇵 Sendai University</h3><p>Японская школа безупречной синхронности и дисциплины.</p></div>
+            </div>
+        </section>
+		<!-- ЧЕМПИОНАТЫ В НОВОМ ФОРМАТЕ -->
+        <section>
+            <h2 class="section-title">Главные чемпионаты</h2>
+            <div class="champ-grid">
+                <div class="champ-card">
+                    <div class="champ-icon">🏆</div>
+                    <h4>ICU World Championships</h4>
+                    <span class="champ-location">📍 Орландо, США</span>
+                    <p>Главный чемпионат планеты. Ежегодно в апреле под эгидой Международного союза чир спорта.</p>
+                </div>
+                <div class="champ-card">
+                    <div class="champ-icon">🇪🇺</div>
+                    <h4>ECU European Championships</h4>
+                    <span class="champ-location">📍 Европа</span>
+                    <p>Континентальное первенство. Россияне традиционно берут медали в фристайле и джазе.</p>
+                </div>
+                <div class="champ-card">
+                    <div class="champ-icon">🎓</div>
+                    <h4>NCA & NDA Collegiate</h4>
+                    <span class="champ-location">📍 Дейтона-Бич, США</span>
+                    <p>Крупнейший студенческий турнир. Транслируется ESPN с 1980 года.</p>
+                </div>
+                <div class="champ-card">
+                    <div class="champ-icon">🇷🇺</div>
+                    <h4>Чемпионат России</h4>
+                    <span class="champ-location">📍 Россия</span>
+                    <p>Более 3000 участников ежегодно борются за место в сборной и звание лучших.</p>
+                </div>
+                <div class="champ-card">
+                    <div class="champ-icon">🌏</div>
+                    <h4>Asian Championships</h4>
+                    <span class="champ-location">📍 Азия</span>
+                    <p>Доминируют Япония, Филиппины и Южная Корея с уникальными стилями.</p>
+                </div>
+            </div>
+
+            <!-- Дополнительная интересная информация о чемпионатах -->
+            <div class="champ-extra">
+                <h4>💡 Знаете ли вы?</h4>
+                <p>На чемпионатах мира ICU спортсмены не только соревнуются, но и активно <strong>обмениваются прищепками</strong> с командами из других стран. Это стало неофициальным ритуалом единства: японские, американские, российские и финские чирлидеры собираются в специальных «зонах обмена» и дарят друг другу именные прищепки.</p>
+                <p>Кроме того, каждая страна привозит на чемпионат <strong>национальные сувениры</strong>: россияне — значки и магниты, японцы — оригами-помпоны, американцы — тематические носки с логотипами. Всё это разлетается за считанные часы, укрепляя дружбу между сборными.</p>
+            </div>
+
+            <div class="union-link-block">
+                <p style="font-size: 1.1rem; color: #6b7280; margin-bottom: 18px; font-weight: 500;">Официальный сайт главной организации страны:</p>
+                <a href="https://cheerleading.ru/" target="_blank" rel="noopener noreferrer" class="union-link">
+                    🇷🇺 Союз чир спорта России
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Чир спорт — это <span>доверие</span>, <span>команда</span> и <span>абсолютная самоотдача</span>.</p>
+        <p style="margin-top: 12px; font-size: 0.9rem; color: #6b7280;">© 2026 Мир чир спорта. Вдохновлено силой и грацией. Сделано Крейдиной Кариной 9"Б" </p>
+    </footer>
+
+</body>
+</html>
+`
